@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Goal Sheet — My Website</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .goal-input {
+        width: 100%;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        background: transparent;
+        font-family: var(--font-body);
+        font-size: 0.82rem;
+        color: var(--text-primary);
+        padding: 4px 2px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .goal-input:focus {
+        border-bottom-color: #7c3fbf;
+      }
+      .goal-input::placeholder {
+        color: #bbb;
+      }
+      .goal-textarea {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: transparent;
+        font-family: var(--font-body);
+        font-size: 0.82rem;
+        color: var(--text-primary);
+        padding: 10px 12px;
+        outline: none;
+        resize: vertical;
+        min-height: 72px;
+        transition: border-color 0.2s;
+      }
+      .goal-textarea:focus {
+        border-color: #7c3fbf;
+      }
+      .goal-textarea::placeholder {
+        color: #bbb;
+      }
+      .row-team-focus td {
+        background: rgba(196, 168, 224, 0.12);
+      }
+      .row-athlete-focus td {
+        background: rgba(200, 98, 42, 0.06);
+      }
+      .legend-dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        margin-right: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="nav-frame">
+      <iframe src="nav.html" title="Site Navigation"></iframe>
+    </div>
+
+    <main id="main-content" name="main">
+      <header class="page-header">
+        <h1>Yearly Goal Sheet</h1>
+        <p class="subtitle">
+          Completed by athlete · Reviewed with coach and parent each season.
+        </p>
+      </header>
+
+      <section class="content-section">
+        <!-- Document frame -->
+        <div
+          style="
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px 36px;
+            max-width: 960px;
+          "
+        >
+          <!-- Header row -->
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-start;
+              margin-bottom: 28px;
+              padding-bottom: 20px;
+              border-bottom: 2px solid #c4a8e0;
+              gap: 24px;
+              flex-wrap: wrap;
+            "
+          >
+            <div>
+              <p
+                style="
+                  font-family: var(--font-display);
+                  font-size: 1.4rem;
+                  font-weight: 600;
+                  color: #3b1f6b;
+                  margin: 0 0 2px;
+                "
+              >
+                Season Goal Sheet
+              </p>
+              <p
+                style="
+                  font-size: 0.78rem;
+                  color: var(--text-secondary);
+                  margin: 0;
+                "
+              >
+                YOTA Swim Team · Athlete &amp; Family Commitment Form
+              </p>
+            </div>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: auto auto;
+                gap: 8px 24px;
+                font-size: 0.82rem;
+              "
+            >
+              <span style="color: var(--text-secondary)">Athlete</span>
+              <span style="font-weight: 600; color: var(--text-primary)"
+                >Marcus Kelly</span
+              >
+              <span style="color: var(--text-secondary)">Age</span>
+              <span style="font-weight: 600; color: var(--text-primary)"
+                >13</span
+              >
+              <span style="color: var(--text-secondary)">Group</span>
+              <span style="font-weight: 600; color: var(--text-primary)"
+                >Senior Group 1</span
+              >
+              <span style="color: var(--text-secondary)">Season</span>
+              <span style="font-weight: 600; color: var(--text-primary)"
+                >2024–25</span
+              >
+              <span style="color: var(--text-secondary)">Coach</span>
+              <span style="font-weight: 600; color: var(--text-primary)"
+                >__________________</span
+              >
+              <span style="color: var(--text-secondary)">Date</span>
+              <span style="font-weight: 600; color: var(--text-primary)"
+                >__________________</span
+              >
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div
+            style="
+              display: flex;
+              gap: 20px;
+              margin-bottom: 16px;
+              align-items: center;
+              flex-wrap: wrap;
+            "
+          >
+            <span
+              style="
+                font-size: 0.75rem;
+                color: var(--text-secondary);
+                font-weight: 500;
+              "
+              >Key:</span
+            >
+            <span
+              style="
+                font-size: 0.78rem;
+                color: var(--text-secondary);
+                display: flex;
+                align-items: center;
+              "
+              ><span
+                class="legend-dot"
+                style="
+                  background: rgba(196, 168, 224, 0.4);
+                  border: 1px solid #c4a8e0;
+                "
+              ></span
+              >Team Focus Event</span
+            >
+            <span
+              style="
+                font-size: 0.78rem;
+                color: var(--text-secondary);
+                display: flex;
+                align-items: center;
+              "
+              ><span
+                class="legend-dot"
+                style="
+                  background: rgba(200, 98, 42, 0.15);
+                  border: 1px solid #c8622a;
+                "
+              ></span
+              >Athlete Development Event</span
+            >
+          </div>
+
+          <!-- Events table -->
+          <div class="table-wrap" style="margin-bottom: 28px">
+            <table class="standards-table" style="width: 100%">
+              <thead>
+                <tr>
+                  <th style="width: 28px"></th>
+                  <th>Event</th>
+                  <th>Current Time</th>
+                  <th>Classification</th>
+                  <th>SCY Season Goal</th>
+                  <th>LCM Season Goal</th>
+                  <th>End-of-Year Goal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="group-header">
+                  <td colspan="7">Freestyle</td>
+                </tr>
+
+                <tr>
+                  <td
+                    style="
+                      text-align: center;
+                      font-size: 0.7rem;
+                      color: var(--text-secondary);
+                    "
+                  >
+                    ☐
+                  </td>
+                  <td>50 Free</td>
+                  <td class="time">0:24.81</td>
+                  <td><span class="rating-aaa">AAA</span></td>
+                  <td>
+                    <input class="goal-input" placeholder="e.g. 0:24.20" />
+                  </td>
+                  <td><input class="goal-input" placeholder="LCM goal" /></td>
+                  <td><input class="goal-input" placeholder="year-end" /></td>
+                </tr>
+                <tr>
+                  <td
+                    style="
+                      text-align: center;
+                      font-size: 0.7rem;
+                      color: var(--text-secondary);
+                    "
+                  >
+                    ☐
+                  </td>
+                  <td>100 Free</td>
+                  <td class="time">0:54.23</td>
+                  <td><span class="rating-aa">AA</span></td>
+                  <td>
+                    <input class="goal-input" placeholder="e.g. 0:53.50" />
+                  </td>
+                  <td><input class="goal-input" placeholder="LCM goal" /></td>
+                  <td><input class="goal-input" placeholder="year-end" /></td>
+                </tr>
+                <tr class="row-team-focus">
+                  <td style="text-align: center">&#9679;</td>
+                  <td><span class="circle-highlight">200 Free</span></td>
+                  <td class="time">2:01.47</td>
+                  <td><span class="rating-aa">AA</span></td>
+                  <td>
+                    <input class="goal-input" placeholder="e.g. 1:59.00" />
+                  </td>
+                  <td><input class="goal-input" placeholder="LCM goal" /></td>
+                  <td><input class="goal-input" placeholder="year-end" /></td>
+                </tr>
+                <tr class="row-athlete-focus">
+                  <td
+                    style="text-align: center; color: #c8622a; font-weight: 600"
+                  >
+                    ★
+                  </td>
+                  <td>500 Free</td>
+                  <td class="time">5:32.08</td>
+                  <td><span class="rating-a">A</span></td>
+                  <td>
+                    <input class="goal-input" placeholder="e.g. 5:25.00" />
+                  </td>
+                  <td><input class="goal-input" placeholder="LCM goal" /></td>
+                  <td><input class="goal-input" placeholder="year-end" /></td>
+                </tr>
+                <tr>
+                  <td
+                    style="
+                      text-align: center;
+                      font-size: 0.7rem;
+                      color: var(--text-secondary);
+                    "
+                  >
+                    ☐
+                  </td>
+                  <td>1000 Free</td>
+                  <td class="time">11:44.32</td>
+                  <td><span class="rating-a">A</span></td>
+                  <td>
+                    <input class="goal-input" placeholder="e.g. 11:30.00" />
+                  </td>
+                  <td><input class="goal-input" placeholder="LCM goal" /></td>
+                  <td><input class="goal-input" placeholder="year-end" /></td>
+                </tr>
+                <tr>
+                  <td
+                    style="
+                      text-align: center;
+                      font-size: 0.7rem;
+                      color: var(--text-secondary);
+                    "
+                  >
+                    ☐
+                  </td>
+                  <td>1650 Free</td>
+                  <td class="time">—</td>
+                  <td>—</td>
+                  <td><input class="goal-input" placeholder="first swim" /></td>
+                  <td><input class="goal-input" placeholder="LCM goal" /></td>
+                  <td><input class="goal-input" placeholder="year-end" /></td>
+                </tr>
+
+                <tr class="group-header">
+                  <td colspan="7">Backstroke</td>
+                </tr>
+
+                <tr>
+                  <td
+                    style="
+                      text-align: center;
+                      font-size: 0.7rem;
+                      color: var(--text-secondary);
+                    "
+                  >
+                    ☐
+                  </td>
+                  <td>100 Back</td>
+                  <td class="time">1:03.14</td>
+                  <td><span class="rating-bb">BB</span></td>
+                  <td>
+                    <input class="goal-input" placeholder="e.g. 1:01.50" />
+                  </td>
+                  <td><input class="goal-input" placeholder="LCM goal" /></td>
+                  <td><input class="goal-input" placeholder="year-end" /></td>
+                </tr>
+                <tr class="row-team-focus">
+                  <td style="text-align: center">&#9679;</td>
+                  <td><span class="circle-highlight">200 Back</span></td>
+                  <td class="time">2:17.62</td>
+                  <td><span class="rating-bb">BB</span></td>
+                  <td>
+                    <input class="goal-input" placeholder="e.g. 2:14.00" />
+                  </td>
+                  <td><input class="goal-input" placeholder="LCM goal" /></td>
+                  <td><input class="goal-input" placeholder="year-end" /></td>
+                </tr>
+
+                <tr class="group-header">
+                  <td colspan="7">Breaststroke</td>
+                </tr>
+
+                <tr>
+                  <td
+                    style="
+                      text-align: center;
+                      font-size: 0.7rem;
+                      color: var(--text-secondary);
+                    "
+                  >
+                    ☐
+                  </td>
+                  <td>100 Breast</td>
+                  <td class="time">1:13.88</td>
+                  <td><span class="rating-bb">BB</span></td>
+                  <td>
+                    <input class="goal-input" placeholder="e.g. 1:11.00" />
+                  </td>
+                  <td><input class="goal-input" placeholder="LCM goal" /></td>
+                  <td><input class="goal-input" placeholder="year-end" /></td>
+                </tr>
+                <tr class="row-team-focus">
+                  <td style="text-align: center">&#9679;</td>
+                  <td><span class="circle-highlight">200 Breast</span></td>
+                  <td class="time">2:42.15</td>
+                  <td><span class="rating-b">B</span></td>
+                  <td>
+                    <input class="goal-input" placeholder="e.g. 2:38.00" />
+                  </td>
+                  <td><input class="goal-input" placeholder="LCM goal" /></td>
+                  <td><input class="goal-input" placeholder="year-end" /></td>
+                </tr>
+
+                <tr class="group-header">
+                  <td colspan="7">Butterfly</td>
+                </tr>
+
+                <tr class="row-athlete-focus">
+                  <td
+                    style="text-align: center; color: #c8622a; font-weight: 600"
+                  >
+                    ★
+                  </td>
+                  <td>100 Fly</td>
+                  <td class="time">1:02.47</td>
+                  <td><span class="rating-a">A</span></td>
+                  <td>
+                    <input class="goal-input" placeholder="e.g. 1:00.00" />
+                  </td>
+                  <td><input class="goal-input" placeholder="LCM goal" /></td>
+                  <td><input class="goal-input" placeholder="year-end" /></td>
+                </tr>
+                <tr class="row-team-focus">
+                  <td style="text-align: center">&#9679;</td>
+                  <td><span class="circle-highlight">200 Fly</span></td>
+                  <td class="time">—</td>
+                  <td>—</td>
+                  <td><input class="goal-input" placeholder="first swim" /></td>
+                  <td><input class="goal-input" placeholder="LCM goal" /></td>
+                  <td><input class="goal-input" placeholder="year-end" /></td>
+                </tr>
+
+                <tr class="group-header">
+                  <td colspan="7">Individual Medley</td>
+                </tr>
+
+                <tr class="row-team-focus">
+                  <td style="text-align: center">&#9679;</td>
+                  <td><span class="circle-highlight">200 IM</span></td>
+                  <td class="time">2:18.04</td>
+                  <td><span class="rating-aa">AA</span></td>
+                  <td>
+                    <input class="goal-input" placeholder="e.g. 2:14.00" />
+                  </td>
+                  <td><input class="goal-input" placeholder="LCM goal" /></td>
+                  <td><input class="goal-input" placeholder="year-end" /></td>
+                </tr>
+                <tr class="row-team-focus">
+                  <td style="text-align: center">&#9679;</td>
+                  <td><span class="circle-highlight">400 IM</span></td>
+                  <td class="time">5:04.77</td>
+                  <td><span class="rating-a">A</span></td>
+                  <td>
+                    <input class="goal-input" placeholder="e.g. 4:58.00" />
+                  </td>
+                  <td><input class="goal-input" placeholder="LCM goal" /></td>
+                  <td><input class="goal-input" placeholder="year-end" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Legend clarification -->
+          <div
+            style="
+              display: flex;
+              gap: 20px;
+              margin-bottom: 28px;
+              flex-wrap: wrap;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 0.78rem;
+                color: var(--text-secondary);
+              "
+            >
+              <span style="color: #3b1f6b; font-size: 1rem">&#9679;</span> Team
+              focus event
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 0.78rem;
+                color: var(--text-secondary);
+              "
+            >
+              <span style="color: #c8622a; font-weight: 600; font-size: 1rem"
+                >★</span
+              >
+              Athlete development priority (selected by athlete)
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 0.78rem;
+                color: var(--text-secondary);
+              "
+            >
+              <span>☐</span> Available to race — not a current focus
+            </div>
+          </div>
+
+          <!-- Meeting Discussion Section -->
+          <div style="border-top: 2px solid #c4a8e0; padding-top: 24px">
+            <p
+              style="
+                font-family: var(--font-display);
+                font-size: 1rem;
+                font-weight: 600;
+                color: #3b1f6b;
+                margin-bottom: 20px;
+              "
+            >
+              Athlete · Coach · Parent Meeting
+            </p>
+
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+                margin-bottom: 20px;
+              "
+            >
+              <div>
+                <p
+                  style="
+                    font-size: 0.72rem;
+                    font-weight: 600;
+                    color: #6b3fa0;
+                    text-transform: uppercase;
+                    letter-spacing: 0.06em;
+                    margin-bottom: 8px;
+                  "
+                >
+                  Athlete — What I want to accomplish this season
+                </p>
+                <textarea
+                  class="goal-textarea"
+                  placeholder="Written by athlete before the meeting…"
+                >
+I want to drop time in my 200 Free and 200 IM and qualify for Age Group Championships. I also want to get my first 200 Fly time this season.</textarea
+                >
+              </div>
+
+              <div>
+                <p
+                  style="
+                    font-size: 0.72rem;
+                    font-weight: 600;
+                    color: #6b3fa0;
+                    text-transform: uppercase;
+                    letter-spacing: 0.06em;
+                    margin-bottom: 8px;
+                  "
+                >
+                  Parent — What we hope to see this season
+                </p>
+                <textarea
+                  class="goal-textarea"
+                  placeholder="Written by parent/guardian before the meeting…"
+                >
+We want Marcus to continue building confidence and stay consistent with attendance. We'd like to see improvement across all events and hope he enjoys the competitive season.</textarea
+                >
+              </div>
+            </div>
+
+            <div style="margin-bottom: 20px">
+              <p
+                style="
+                  font-size: 0.72rem;
+                  font-weight: 600;
+                  color: #6b3fa0;
+                  text-transform: uppercase;
+                  letter-spacing: 0.06em;
+                  margin-bottom: 8px;
+                "
+              >
+                Coach — Assessment &amp; Development Plan
+              </p>
+              <textarea
+                class="goal-textarea"
+                style="min-height: 88px"
+                placeholder="Completed by coach during or after the meeting…"
+              >
+Marcus has a strong aerobic base and excellent training consistency. Primary focus this season: 200 Free, 200 IM, and first legal 200 Fly. Breaststroke technique needs targeted work before next group review. Threshold sets 3x/week, IM focus on Fridays. Goal review at Capital Classic in December.</textarea
+              >
+            </div>
+
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+                margin-bottom: 20px;
+              "
+            >
+              <div>
+                <p
+                  style="
+                    font-size: 0.72rem;
+                    font-weight: 600;
+                    color: #6b3fa0;
+                    text-transform: uppercase;
+                    letter-spacing: 0.06em;
+                    margin-bottom: 8px;
+                  "
+                >
+                  Agreed Priority Events (1–3)
+                </p>
+                <textarea
+                  class="goal-textarea"
+                  style="min-height: 56px"
+                  placeholder="List agreed priority events…"
+                >
+1. 200 IM
+2. 200 Free
+3. 200 Fly (first swim)</textarea
+                >
+              </div>
+
+              <div>
+                <p
+                  style="
+                    font-size: 0.72rem;
+                    font-weight: 600;
+                    color: #6b3fa0;
+                    text-transform: uppercase;
+                    letter-spacing: 0.06em;
+                    margin-bottom: 8px;
+                  "
+                >
+                  Non-Swimming Goals
+                </p>
+                <textarea
+                  class="goal-textarea"
+                  style="min-height: 56px"
+                  placeholder="Academic, behavioral, character…"
+                >
+Maintain GPA above 3.0. Work on communicating openly with coaches. Show leadership in warm-up lanes.</textarea
+                >
+              </div>
+            </div>
+
+            <div style="margin-bottom: 28px">
+              <p
+                style="
+                  font-size: 0.72rem;
+                  font-weight: 600;
+                  color: #6b3fa0;
+                  text-transform: uppercase;
+                  letter-spacing: 0.06em;
+                  margin-bottom: 8px;
+                "
+              >
+                Open Notes / Follow-up Items
+              </p>
+              <textarea
+                class="goal-textarea"
+                placeholder="Any additional discussion points, concerns, or follow-ups…"
+              >
+Schedule mid-season check-in after Capital Classic. Parent requested email updates after major meets.</textarea
+              >
+            </div>
+
+            <!-- Signatures -->
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 20px;
+                border-top: 1px solid var(--border);
+                padding-top: 20px;
+              "
+            >
+              <div>
+                <p
+                  style="
+                    font-size: 0.7rem;
+                    color: var(--text-secondary);
+                    margin-bottom: 24px;
+                  "
+                >
+                  Athlete Signature
+                </p>
+                <div
+                  style="
+                    border-bottom: 1px solid var(--text-secondary);
+                    margin-bottom: 6px;
+                  "
+                ></div>
+                <p style="font-size: 0.7rem; color: var(--text-secondary)">
+                  Marcus Kelly
+                </p>
+              </div>
+              <div>
+                <p
+                  style="
+                    font-size: 0.7rem;
+                    color: var(--text-secondary);
+                    margin-bottom: 24px;
+                  "
+                >
+                  Parent / Guardian Signature
+                </p>
+                <div
+                  style="
+                    border-bottom: 1px solid var(--text-secondary);
+                    margin-bottom: 6px;
+                  "
+                ></div>
+                <p style="font-size: 0.7rem; color: var(--text-secondary)">
+                  __________________
+                </p>
+              </div>
+              <div>
+                <p
+                  style="
+                    font-size: 0.7rem;
+                    color: var(--text-secondary);
+                    margin-bottom: 24px;
+                  "
+                >
+                  Coach Signature
+                </p>
+                <div
+                  style="
+                    border-bottom: 1px solid var(--text-secondary);
+                    margin-bottom: 6px;
+                  "
+                ></div>
+                <p style="font-size: 0.7rem; color: var(--text-secondary)">
+                  __________________
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────────────────────────────── -->
+    </main>
+
+    <script>
+      window.addEventListener("load", () => {
+        const nav = document.querySelector("#nav-frame iframe");
+        if (nav)
+          nav.addEventListener("load", () => {
+            nav.contentWindow.postMessage(
+              { activePage: "yearlygoalsheet.html" },
+              "*"
+            );
+          });
+        try {
+          nav.contentWindow.postMessage(
+            { activePage: "yearlygoalsheet.html" },
+            "*"
+          );
+        } catch (e) {}
+      });
+    </script>
+  </body>
+</html>
